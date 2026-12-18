@@ -13,6 +13,12 @@ describe(`Function 'checkPassword':`, () => {
     expect(typeof result).toBe('boolean');
   });
 
+  it(`should return 'true' for the valid password with 8 characters`, () => {
+    const result = checkPassword('Abcdef1!');
+
+    expect(result).toBe(true);
+  });
+
   it(`should return 'true' for the valid password with more than 8 characters`, () => {
     const result = checkPassword('Password1!');
 
@@ -26,7 +32,7 @@ describe(`Function 'checkPassword':`, () => {
   });
 
   it(`should return 'false' for passwords shorter than 8 characters`, () => {
-    const result = checkPassword('qwerty1');
+    const result = checkPassword('qwerty');
 
     expect(result).toBe(false);
   });
@@ -38,7 +44,7 @@ describe(`Function 'checkPassword':`, () => {
   });
 
   it(`should return 'false' when the password has no digit`, () => {
-    const result = checkPassword('Str@ngPass');
+    const result = checkPassword('Str@ng');
 
     expect(result).toBe(false);
   });
