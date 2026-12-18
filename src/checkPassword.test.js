@@ -44,6 +44,12 @@ describe(`Function 'checkPassword':`, () => {
   });
 
   it(`should return 'false' when the password has no digit`, () => {
+    const result = checkPassword('Abcdefgh!');
+
+    expect(result).toBe(false);
+  });
+
+  it(`should return 'false' when the password is too short and has no digit`, () => {
     const result = checkPassword('Str@ng');
 
     expect(result).toBe(false);
